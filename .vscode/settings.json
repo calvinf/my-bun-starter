@@ -1,8 +1,11 @@
 {
-  // Format on save is left to the editor; this repo formats with `bun fmt`.
+  // Format with oxfmt (via the oxc extension)
   "[json][jsonc][javascript][javascriptreact][typescript][typescriptreact]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
     "editor.formatOnSave": true
   },
+  "oxc.enable": true,
+  "oxc.fmt.experimental": true,
 
   // Disable other linters/formatters in this repo
   "biome.enabled": false,

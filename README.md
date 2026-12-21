@@ -27,4 +27,4 @@ bun install
 
 # VS Code
 
-We recommend the [mise](https://marketplace.visualstudio.com/items?itemName=hverlin.mise-vscode) extension for runtimes. Format and lint from the terminal with `bun fmt` and `bun lint`.
+We recommend the [Oxc](https://marketplace.visualstudio.com/items?itemName=oxc.oxc-vscode) extension for linting and formatting, and the [mise](https://marketplace.visualstudio.com/items?itemName=hverlin.mise-vscode) extension for runtimes. CLI and git hooks use `bun fmt`, `bun lint`, and `bun check`.

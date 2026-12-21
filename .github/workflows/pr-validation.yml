@@ -18,11 +18,17 @@ jobs:
       - name: Install dependencies
         run: bun install
 
-      - name: Build
-        run: bun run build
+      - name: Format
+        run: bun run format:check
 
       - name: Lint
         run: bun run lint
 
+      - name: Typecheck
+        run: bun run typecheck
+
       - name: Tests
         run: bun test
+
+      - name: Build
+        run: bun run build

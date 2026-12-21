@@ -1,13 +1,26 @@
-amends "package://github.com/jdx/hk/releases/download/v1.56.0/hk@1.56.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v1.56.0/hk@1.56.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 local linters = new Mapping<String, Step> {
-  ["oxlint"] = (Builtins.ox_lint) {
-    // Match `bun run lint` / `bun run lint:fix` rather than failing the hook on warnings.
-    check = "oxlint {{files}}"
-    fix = "oxlint --fix {{files}}"
+  // hk 2.18.0 has no Builtins.bun_lint. Omit --deny-warnings to match the previous
+  // oxlint hook, which did not fail on warnings. --allow-unsupported keeps the
+  // existing react/react-compiler rule from failing the run.
+  ["bun-lint"] {
+    glob = List(
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.cjs",
+      "**/*.ts",
+      "**/*.mts",
+      "**/*.cts",
+      "**/*.jsx",
+      "**/*.tsx",
+    )
+    check = "bun lint --no-script --allow-unsupported {{files}}"
+    fix = "bun lint --no-script --allow-unsupported --fix {{files}}"
   }
-  ["oxfmt"] = Builtins.oxfmt
+  ["bun-fmt"] = Builtins.bun_fmt
+  ["bun-check"] = Builtins.bun_check
 }
 
 hooks {
